@@ -1,7 +1,7 @@
 # D1 monitor test builds (November 2026)
 
-Three monitor-only builds for bench and field testing. None of them is merged into `main` or published as a
-release. The current release is still **2.5.0**. All three only listen to the D1 and never send it anything.
+Three monitor-only builds for bench and field testing. **Update 2026-11-29:** build C was merged into `main`
+and released as **2.6.2**, which includes A and B. The branches below are kept for reference. All three only listen to the D1 and never send it anything.
 
 | Label | Version | Branch | What it changes on top of 2.5.0 |
 |---|---|---|---|

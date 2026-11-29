@@ -6,7 +6,11 @@ This repository starts at 2.0.0, the monitor-only edition. Versions 1.0.0 to 1.3
 in [cerbo-nomadic-d1](https://github.com/CKOCI13/cerbo-nomadic-d1), where they continue; their entries are kept below for reference.
 
 
-## 2.6.2-test (test build: 2.6.0 smoothing + idle rule, not on main)
+## 2.6.2 (2026-11-29)
+
+Merges test build C (2.6.0 smoothing + idle rule with the 12 V resting-voltage condition) into main.
+Builds A (2.6.0) and B (2.5.2-idle) are included in this version.
+
 
 - **Idle rule now needs the 12 V side at rest.** The rule only applies while the D1's 12 V side is at
   13.0 V or less (engine off). With the alternators charging (about 14 V), or while bucking with the
@@ -14,7 +18,7 @@ in [cerbo-nomadic-d1](https://github.com/CKOCI13/cerbo-nomadic-d1), where they c
 - New `[dbus] idle_max_12v` (volts, default 13.0, 0 = no voltage condition, as in 2.6.1).
 - New tests in `tests/test_idle.py`.
 
-## 2.6.1-test (test build: 2.6.0 smoothing + idle rule, not on main)
+## 2.6.1-test (test build, folded into 2.6.2)
 
 - **Idle rule:** when the D1 reports 2 A or less on the 48 V side, both sides are shown as 0 A / 0 W (before the 5 s averaging)
   and the mode as "Idle (no power flow)". Parked after a drive, the D1 stays in Boost and keeps
