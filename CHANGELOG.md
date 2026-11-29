@@ -6,6 +6,50 @@ This repository starts at 2.0.0, the monitor-only edition. Versions 1.0.0 to 1.3
 in [cerbo-nomadic-d1](https://github.com/CKOCI13/cerbo-nomadic-d1), where they continue; their entries are kept below for reference.
 
 
+## 2.6.2 (2026-11-29)
+
+Merges test build C (2.6.0 smoothing + idle rule with the 12 V resting-voltage condition) into main.
+Builds A (2.6.0) and B (2.5.2-idle) are included in this version.
+
+
+- **Idle rule now needs the 12 V side at rest.** The rule only applies while the D1's 12 V side is at
+  13.0 V or less (engine off). With the alternators charging (about 14 V), or while bucking with the
+  12 V bus held at about 13.4 V, a real transfer of 2 A or less on the 48 V side is shown as it is.
+- New `[dbus] idle_max_12v` (volts, default 13.0, 0 = no voltage condition, as in 2.6.1).
+- New tests in `tests/test_idle.py`.
+
+## 2.6.1-test (test build, folded into 2.6.2)
+
+- **Idle rule:** when the D1 reports 2 A or less on the 48 V side, both sides are shown as 0 A / 0 W (before the 5 s averaging)
+  and the mode as "Idle (no power flow)". Parked after a drive, the D1 stays in Boost and keeps
+  reporting a fixed -5/-6 A and +2 A, which showed as a phantom 116 W on the Overview, DC Loads and
+  History while the Lithionics read 0.0 A. Voltages and temperature are unchanged.
+- New `[dbus] idle_current` (amps, default 2, 0 = off).
+- Web page Details shows "D1 reports" (its own mode and currents) while the rule is on.
+- New tests: `tests/test_idle.py`.
+
+## 2.6.0 (2026-11-13)
+
+**Steadier readings on the Cerbo.** The D1 reports current in whole amps. In a field test (engine running, D1
+boosting about 2 kW into the 48 V battery) a steady current flipped between 36 and 37 A, so the Overview's
+**Alternator** tile jumped between about 1958 and 2013 W. The Cerbo works out **DC Loads** as alternator minus
+battery, so that 55 W flicker showed up there as anything from about −58 to +55 W, even though nothing was
+switching on and off.
+
+- Voltage, current and power are now **averaged over the last 5 seconds** (about 500 readings) before the Cerbo
+  shows them: the Overview tile and DC Loads, the device page, the switch-pane cards, VRM and the web page.
+  Current is shown with one decimal (36.4 A instead of 36 or 37 A).
+- New setting `[dbus] smoothing` in `config.ini` (seconds; `0` = off, the latest reading as before). An older
+  `config.ini` without it uses 5.
+- Not averaged: temperature and its warnings, alarms and faults, the History page records, kWh totals, peak
+  currents and the 24-hour charts (they use every reading, as before). `/api/status` keeps the latest frame
+  under `electric` and adds the averages under `smoothed`; its `power` is now the averaged power.
+- **Amps on the Overview tile:** no driver change needed. Victron's tile shows the current the monitor already
+  sends when the Cerbo is set to show amps: Settings › Display & Appearance › Data units › **Electrical power
+  display**, then **Current (amps)** or **Mixed (AC in watts, DC in amps)**. The tile shows one or the other,
+  not both, and the setting applies to every tile.
+- New tests: `tests/test_smoothing.py`.
+
 ## 2.5.0 (2026-11-07)
 
 **History.** The Cerbo's **History** page for the D1 (Device list › DC-DC D1 › History) was empty, apart from
