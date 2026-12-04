@@ -7,7 +7,7 @@ directions correctly: **boost** while driving, **buck** after the Egis relay swi
 
 | Item | Detail |
 | --- | --- |
-| Vehicle | Grand Design LTV1 on Ford Transit, two 250 A alternators, 2/0 cable, 200 A breaker |
+| Vehicle | Grand Design LVT1 on Ford Transit, two 250 A alternators, 2/0 cable, 200 A breaker |
 | Converter | Nomadic D1, alone on the Cerbo's VE.Can 2 at 500 kbit/s |
 | Driver | D1 monitor v2.5.0 (monitor only; nothing is sent to the D1), shown as an Alternator |
 | 48 V battery | Lithionics, on VE.Can 1 with the Firefly module |

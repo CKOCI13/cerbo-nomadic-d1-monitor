@@ -184,7 +184,7 @@ The D1 keeps protecting itself, as always: over-voltage, over-current, short cir
 
 Every change is tested automatically by GitHub ([the tests badge](#cerbo-nomadic-d1-monitor) above).
 
-**Tried on real hardware** (Cerbo GX, Venus OS v3.85, November 2026, a D1 in a Grand Design LTV1):
+**Tried on real hardware** (Cerbo GX, Venus OS v3.85, November 2026, a D1 in a Grand Design LVT1):
 
 - The D1 sends its readings without receiving any commands, at **500 kbit/s** on that van.
 - The Cerbo showed the D1 boosting from the running engine: 13.0 V / 132 A in from the 12 V side, 54.2 V / 30 A
@@ -280,10 +280,10 @@ when. It can't limit it, because it never sends the D1 anything. The **[control 
 (for advanced users) can hold the D1 to a lower current, with important limits explained there. The lasting fix is
 a fuse and cable sized for the D1's maximum currents, or asking Nomadic to lower the D1's own current limit.
 
-**I have a stock Grand Design LTV1. Is this edition enough?**
-Not to protect the wiring. The LTV1's 12 V cable is 2 AWG on a 150 A fuse, and the D1 can draw more than that from
+**I have a stock Grand Design LVT1. Is this edition enough?**
+Not to protect the wiring. The LVT1's 12 V cable is 2 AWG on a 150 A fuse, and the D1 can draw more than that from
 the 12 V side (up to about 200 A when boosting). This edition only shows the current. The control edition ships
-with limits set for the LTV1 (120 A buck, 23 A boost), which apply while the Cerbo commands Buck or Boost.
+with limits set for the LVT1 (120 A buck, 23 A boost), which apply while the Cerbo commands Buck or Boost.
 
 **Can I control the D1 from the Cerbo, then?**
 Not with this one. The control edition, [cerbo-nomadic-d1](https://github.com/CKOCI13/cerbo-nomadic-d1), can; it's meant for advanced users. Control was left out here until it's
