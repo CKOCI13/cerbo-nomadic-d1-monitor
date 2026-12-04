@@ -116,7 +116,7 @@ pin 8 CAN-L) and the <i>D1 Bidirectional DC-DC Converter Manual</i>, Rev D.</p>
   check of the ground difference.</div></div>
 <div class="panel red" style="margin:8pt 0">Never connect any of the network-cable wires to the D1's HV+ or LV+ terminals. They only join the D1's labelled CAN_H and CAN_L wires.</div>
 <div class="step"><div class="id">2f</div><div><b>Check the D1's two voltage wires (KL30 and KL15).</b> The D1 needs both to work at all, and without them it's also
-  silent on CAN. If your D1 already works today, they're already in place: just check them. On the Grand Design LTV1 both
+  silent on CAN. If your D1 already works today, they're already in place: just check them. On the Grand Design LVT1 both
   are joined to one always-on, fused 12 V wire, which keeps the D1 always enabled.
   <table><tr><th>Wire</th><th>Connect to</th></tr>
   <tr><td>KL30</td><td>A permanent 12 V supply (9–16 V, up to 2 A) through a 3 A fuse close to the 12 V source</td></tr>
@@ -219,7 +219,7 @@ Software 1.2.3  Hardware 5</pre>
 <div class="panel amber"><b>Upgrading from the old control version (1.x)?</b> Installing this monitor (option 4) replaces it. If the old version was
   in Off, Buck or Boost, its commands stop when the monitor starts. Nobody knows yet whether the D1 then goes back to its own logic
   or keeps the last command. So first switch the old version to <b>Automatic</b> (it then sends nothing), check the D1 behaves as it does on its own,
-  and only then install. If it seems stuck, switch KL15 off and on to restart its controller (if KL15 is joined to KL30, as on the LTV1, pull that wire's fuse for a few seconds).</div>
+  and only then install. If it seems stuck, switch KL15 off and on to restart its controller (if KL15 is joined to KL30, as on the LVT1, pull that wire's fuse for a few seconds).</div>
 
 <!-- ======================================================================= 6 -->
 <h2 class="page"><span class="num">6</span>Use it</h2>

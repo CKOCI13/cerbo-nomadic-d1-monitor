@@ -205,7 +205,7 @@ class ManualTest(unittest.TestCase):
         self.assertLessEqual(c.getfloat('boost_voltage_max'), 57.8)
         self.assertLessEqual(c.getint('buck_current_limit_max'), 178)
         self.assertLessEqual(c.getint('boost_current_limit_max'), 57)
-        # Stock LTV1 wiring (2 AWG, 150 A fuse) kept to 80 %: 120 A on the 12 V cable either way
+        # Stock LVT1 wiring (2 AWG, 150 A fuse) kept to 80 %: 120 A on the 12 V cable either way
         self.assertLessEqual(c.getint('buck_current_limit_max'), 120)
         worst_12v = c.getint('boost_current_limit_max') * 58.0 / (12.3 * 0.92)
         self.assertLessEqual(worst_12v, 120)
