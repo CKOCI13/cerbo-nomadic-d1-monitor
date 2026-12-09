@@ -19,10 +19,21 @@ have no timestamp. They are matched to the other photos by the order they were t
 | Cerbo driver | D1 monitor (monitor only), shown as Alternator |
 | 48 V battery | Lithionics (Li3-073125004), 51% |
 | 12 V side | Two X2Power AGM chassis batteries, Egis relay to the rear bus bar |
-| Solar | Victron SmartSolar 150/45 into the 12 V side |
+| Solar | 300 W on the roof (2 × 150 W) through a Victron SmartSolar 150/45 MPPT onto the **rear 12 V bus bar**, on the rear side of the Egis (see sketch below) |
 | Front meters | DROK hall meter on the positive cable from the chassis to the rear bus bar, a second DROK on the chassis battery negative; two temperature probes on the front breaker and its lug |
 
 A negative DROK reading means current is leaving the chassis batteries toward the rear.
+
+### Owner's wiring sketch (LVT1 #74)
+
+The chassis batteries feed the rear cabinet through the Egis relay. The 12 V fuse panel, the solar MPPT and the
+D1 all share the rear 12 V bus bar. The D1 links it to the 48 V bus bar, which carries the Lithionics, the IONGEN
+inverter and the air conditioner. The 12 V negative bus bar is not shown.
+
+![LVT1 #74 wiring sketch](07-lvt1-74-wiring-sketch.png)
+
+When the Egis is closed, solar, the D1 and the AGMs act as one 12 V system. When it is open, the D1 and the solar
+are on the rear bus without the AGMs.
 
 ## Phase A: D1 boosting, chassis batteries draining (11:58)
 
@@ -94,6 +105,41 @@ Possible larger loop (not yet observed): if the net drain carries the AGMs down 
 switches and the D1 bucks from the Lithionics back to the 12 V side. Energy would then go round
 12 V → 48 V → 12 V, with conversion losses in both directions.
 
+## Questions raised: could other settings cause or change this?
+
+**1. Ford BMS changes made with FORScan (target 100% SOC instead of 90%): very unlikely.**
+The Ford BMS controls alternator voltage only while the engine is running. With the engine off it only measures,
+so it cannot start or stop the D1. Indirectly, the AGMs come home fuller, with more surface charge, so the first
+boost after parking may start sooner. It does not create the loop; solar on the 12 V side does that. It is more
+likely tied to the 20 to 30 A seen flowing to the rear after a drive, which is a separate issue. Check: was the
+loop seen on any solar day before the FORScan change?
+
+**2. Egis DIP voltage settings: won't stop the loop, but could limit the drain.**
+The Egis stayed closed through both phases, so the loop runs entirely inside its connected state. Raising the
+disconnect voltage (for example from 12.5 V to about 12.8 V) would isolate the AGMs sooner. Because the MPPT is on
+the rear side, the D1 could then boost only what the panels make. Risks:
+
+- **Relay chatter.** With the AGMs isolated, solar can lift the rear bus quickly. If the Egis senses both sides and
+  reconnects on that rise, the AGMs pull the voltage down and it opens again. That swaps a D1 loop for an Egis loop,
+  which does wear the relay. Check whether the Egis model senses one side or both before changing it.
+- **Rear bus sag.** Without the AGMs, a D1 boost pulls the rear bus down fast. Loads on the 12 V fuse panel,
+  including the Firefly and the Cerbo, could see dips.
+- The Egis must still close on alternator voltage when driving.
+
+Worth a test with both DROKs watched and an ear on the relay, but it is a workaround.
+
+**3. Factory reprogramming of the Lithionics BMS: only matters near full.**
+On this van the D1 is alone on VE.Can 2 and does not hear the Lithionics BMS. Its boost decision comes from 12 V
+voltage only. The BMS can stop the loop only by refusing charge, at full SOC or with a lowered charge limit. At
+51% it accepts whatever the D1 sends. The exception would be a BMS charge-enable signal wired to the D1. Ask
+whether any LVT1s have that.
+
+**Conclusion:** the root cause is the D1's own boost start and stop voltages and its lack of a hold time. A higher
+boost start voltage plus a hold time would reduce the loop on every stock LVT1 without a Cerbo. Voltage alone may
+not be enough, though: with the AGMs full, the MPPT can hold the 12 V side at its absorption voltage (around
+14.4 V for AGM), which is above any start voltage the alternators would need. An engine-running signal is the
+reliable gate.
+
 ## Findings
 
 - The stock D1 logic flips between boost and stop about once a minute with the engine off and solar on the
@@ -115,7 +161,7 @@ switches and the D1 bucks from the Lithionics back to the 12 V side. Energy woul
   hysteresis or a minimum hold time be set over CAN? Is there an engine-running or ignition input option, other
   than KL15?
 - [ ] In CKOCI13/Cerbo-Gx-to-Nomadic-D1-LVT1-74 (control version, upgraded wiring only):
-  - only boost with the engine running (12 V at 13.6 V or more for 30 to 60 s, or an ignition-switched Cerbo digital input)
+  - only boost with the engine running, preferably from an ignition-switched Cerbo digital input (a 12 V voltage test alone can be fooled when solar holds the AGMs at absorption)
   - when parked, buck only
   - limit the solar-surplus mode to the MPPT's measured watts minus a margin
   - set a minimum hold time of a few minutes before any change of direction
